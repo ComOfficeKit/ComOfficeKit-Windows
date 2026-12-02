@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.17.1
+
+A fix: text can now be typed into a shape's label in a Word document, and it is saved. In 1.17.0, `SceneEditor.Insert`
+at a paragraph in a floating shape's label (`WordFloatingShape.Leaves[i].Paragraphs`) was refused with
+`InvalidArgument`, although the Apple SDK accepted it. A position in a label is now accepted like one in the body or in
+a text box. Nothing in the API changes. The evaluation key in the README works until 2027-01-01.
+
 ## 1.17.0
 
 In Word documents, floating shapes can be moved, sized and deleted, text typed into a text box is saved, pictures
