@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.18.0
+
+In spreadsheets, a format given to whole rows or whole columns is now read and drawn. Members are added; nothing in the
+API changes or goes away. The evaluation key in the README works until 2027-01-01.
+
+- **`RowProperties.Format` and `ColumnProperties.Format`.** Excel writes a row's or a column's own format when a
+  whole row or column is formatted. It now comes into the model, with its fill, font, borders, number format and
+  alignment.
+- **Empty cells are drawn with their row's or column's format**, by `RenderPage` and in PDF. A whole row filled in
+  Excel is drawn filled all the way across, not only in the cells that hold data. Where a formatted row crosses a
+  formatted column, the row's format wins, as in Excel.
+
 ## 1.17.1
 
 A fix: text can now be typed into a shape's label in a Word document, and it is saved. In 1.17.0, `SceneEditor.Insert`
