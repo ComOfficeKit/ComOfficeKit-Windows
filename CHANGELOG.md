@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.18.1
+
+A change to saving CSV: a `.csv` or `.tsv` file that is opened and saved now keeps what the file had in every cell
+that was not edited. Nothing in the API changes. The evaluation key in the README works until 2027-01-01.
+
+- **A cell that was not edited is written as the file had it.** In 1.18.0, saving wrote every cell as it is shown, so
+  changing one cell also turned `00123` into `123`, `1234567890123456789` into `1.23456789012346E+18`, `1.50` into
+  `1.5`, `true` into `TRUE` and `=1+1` into `2`. Now only the cells that changed are written anew.
+- **A cell typed into is written as typed**, so `00777` stays `00777`. A typed formula is written as its value. A
+  formula from the file stays a formula while it is not changed.
+- **A file opened and saved without a change comes back the same:** its encoding and byte-order mark, its line endings
+  and whether the last line ends in one, quotes, spaces, empty fields and blank lines. Each row keeps its own width;
+  rows are no longer padded to the widest one.
+- Saving a CSV file as TSV, or a workbook as CSV, writes as before, except that a typed cell is written as typed.
+
 ## 1.18.0
 
 In spreadsheets, a format given to whole rows or whole columns is now read and drawn. Members are added; nothing in the
