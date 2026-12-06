@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.19.1
+
+A fix to saving CSV: a file that mixes line breaks keeps each line's own, and a line typed into an empty file ends in
+a line break. Nothing in the API changes. The evaluation key in the README works until 2027-01-01.
+
+- **A file that mixes line breaks is saved with each line's own.** In 1.18.1, a `.csv` or `.tsv` file whose lines end
+  in different breaks (`\n` on some lines, `\r\n` on others) was saved with the first line's break on every line. Now
+  each line keeps its own, so a file saved without a change comes back the same. A line the file did not have ends
+  as the first line does.
+- **A line typed into an empty file ends in `\r\n`**, as Excel writes a new file: typing `x` and saving writes `x\r\n`,
+  where 1.18.1 wrote `x`. An empty file saved without a change stays empty.
+
+There is no 1.19.0 for Windows and Linux: that version added a Swift API only.
+
 ## 1.18.1
 
 A change to saving CSV: a `.csv` or `.tsv` file that is opened and saved now keeps what the file had in every cell
