@@ -3,7 +3,8 @@
 ## 1.19.1
 
 A fix to saving CSV: a file that mixes line breaks keeps each line's own, and a line typed into an empty file ends in
-a line break. Nothing in the API changes. The evaluation key in the README works until 2027-01-01.
+a line break. Nothing in the API changes. The evaluation key in the README works until 2027-04-01; the key this
+release first shipped with ended 2027-01-01.
 
 - **A file that mixes line breaks is saved with each line's own.** In 1.18.1, a `.csv` or `.tsv` file whose lines end
   in different breaks (`\n` on some lines, `\r\n` on others) was saved with the first line's break on every line. Now
