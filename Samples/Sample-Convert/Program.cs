@@ -37,17 +37,10 @@ try
         Console.WriteLine($"  {png}");
     }
 
+    // The engine writes the PDF itself: no printer and no Print Spooler service (docs/rendering-and-pdf.md).
     var pdf = Path.Combine(output, $"{name}.pdf");
-    try
-    {
-        document.ExportPdf(pdf);
-        Console.WriteLine($"  {pdf}");
-    }
-    catch (ComOfficeKitException e) when (e.Kind == ErrorKind.Unsupported)
-    {
-        // No "Microsoft Print to PDF" or no Print Spooler on this machine: the images are still there.
-        Console.WriteLine($"  no PDF: {e.Message}");
-    }
+    document.ExportPdf(pdf);
+    Console.WriteLine($"  {pdf}");
     return 0;
 }
 catch (LicenseException e)

@@ -76,6 +76,11 @@ document model in [The document model](docs/object-model.md).
 | [Sample-ServerWorkers](Samples/Sample-ServerWorkers) | a supervisor and its worker processes convert a folder of documents to PDF; Dockerfiles for a Windows and a Linux container |
 | [Sample-WebViewer](Samples/Sample-WebViewer) | an ASP.NET service and its page: a document's pages as images, and the document as PDF, in a browser |
 
+To show documents in your web pages, deploy [ComOfficeKit-WebViewer](https://github.com/ComOfficeKit/ComOfficeKit-WebViewer)
+rather than the sample. It shows a document in an iframe by a link your server signs, converts files to PDF and page
+images in one request, and runs as a Linux image, `ghcr.io/comofficekit/viewer`. It is open source, under the MIT
+licence.
+
 ## Free trial and licence
 
 ComOffice is commercial software, quoted and licensed by our sales team. Every release also

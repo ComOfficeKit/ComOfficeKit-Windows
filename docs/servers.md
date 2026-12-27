@@ -152,6 +152,12 @@ A browser can show what the server makes: each page as an image, and the whole d
 display themselves. `Samples/Sample-WebViewer` is such a service and its page. The page sends a document once; the
 service opens it and keeps it open; the page then shows each page as it scrolls into view, with a link to the PDF.
 
+The sample is for trying it. To deploy, use [ComOfficeKit-WebViewer](https://github.com/ComOfficeKit/ComOfficeKit-WebViewer),
+the service built on these requests, under the MIT licence. It adds API keys, an iframe page shown by a link your
+server signs, conversion in one request (`POST /convert`), worker processes, health checks and limits, and it ships
+as two Linux images: `ghcr.io/comofficekit/viewer:<version>`, and `:<version>-cjk` with fonts for Chinese, Japanese
+and Korean.
+
 ```powershell
 cd Samples\Sample-WebViewer
 dotnet run -- --urls http://localhost:5000
